@@ -264,12 +264,14 @@ class InstallerTests(unittest.TestCase):
     def test_failed_directory_commit_restores_previous_version(self):
         self.install()
         previous = self.snapshot(self.destination)
-        original_replace = installer.os.replace
+        # Python 3.10 pathlib caches os.replace in its accessor. Patch the
+        # public Path method so the failure is injected on every supported Python.
+        original_replace = Path.replace
         def fail_commit(src, dst, *args, **kwargs):
             if Path(src).name == installer.NAME and Path(src).parent.name.startswith(".mod-atlas-stage-"):
                 raise OSError("simulated directory rename failure")
             return original_replace(src, dst, *args, **kwargs)
-        with patch.object(installer.os, "replace", side_effect=fail_commit):
+        with patch.object(Path, "replace", new=fail_commit):
             with self.assertRaisesRegex(OSError, "simulated directory"):
                 self.install()
         self.assertEqual(self.snapshot(self.destination), previous)

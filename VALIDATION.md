@@ -6,6 +6,7 @@
 - Python 3.13.16: 30 installer tests pass, using temporary directories and mocked native validation. Coverage includes migration, shortcut conflicts, local edits, concurrent key changes, rollback, symbolic-link refusal, generated-file exclusion and source/target overlap.
 - Native Herdr App 0.1.18 checks pass for both the source mod and the installed mod on Linux.
 - Package and manifest versions, product name, palette target, shortcut and MIT license agree in an automated metadata test.
+- A Python 3.10 cloud run exposed a test-mocking difference: pathlib caches its OS accessor in that version. The directory-failure test now patches Path.replace directly so the same rollback is exercised on every supported Python.
 
 ## Local installation verification
 
@@ -21,6 +22,7 @@
 - Loaded the final mod against synthetic metadata: Mod Atlas, Quick Notes and Workspace Tools, alongside 21 shipped components.
 - The custom filter displayed three rows, and the selected Mod Atlas native check completed successfully. The isolated app reported no runtime errors.
 - Captured and visually inspected preview.png, a genuine 920 × 660 crop of the plugin. It contains synthetic temporary paths and no private terminal content. Detail contents below the fold use the native scroll area.
+- The release ZIP was unpacked into a temporary directory and installed, updated and uninstalled using real native validation. Unrelated keys and settings survived, and generated editor files were absent from the archive.
 
 ## Limits
 
