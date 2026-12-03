@@ -1,0 +1,17 @@
+{
+  "title": "Herdr Mod Atlas",
+  "description": "Browse installed mods, inspect versions and shortcuts, and run on-demand load diagnostics. 本机插件图鉴与加载诊断。",
+  "version": "0.2.0",
+  "place": "none",
+  "focusable": true,
+  "overlay": { "kind": "dialog", "width": 920, "height": 660 },
+  "palette": [
+    {
+      "title": "Herdr Mod Atlas · 插件图鉴",
+      "command": "mod.open",
+      "args": { "name": "mod-atlas" },
+      "words": "atlas mods plugins extensions installed inspect check 插件 图鉴 已安装 检查 管理",
+      "group": "Mod"
+    }
+  ]
+}

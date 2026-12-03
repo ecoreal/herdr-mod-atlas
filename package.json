@@ -1,0 +1,18 @@
+{
+  "name": "herdr-mod-atlas",
+  "version": "0.2.0",
+  "description": "A native mod catalog and load diagnostics panel for Herdr App.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/ecoreal/herdr-mod-atlas.git" },
+  "homepage": "https://github.com/ecoreal/herdr-mod-atlas#readme",
+  "bugs": { "url": "https://github.com/ecoreal/herdr-mod-atlas/issues" },
+  "keywords": ["herdr", "herdr-mod", "gpui", "plugins", "diagnostics"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:installer": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
+    "test:all": "npm test && npm run test:installer"
+  }
+}
